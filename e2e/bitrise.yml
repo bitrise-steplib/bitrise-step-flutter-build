@@ -66,12 +66,11 @@ workflows:
 
             echo "Provisioning Profile not found: $PROFILE_NAME"
             exit 1
-    - certificate-and-profile-installer@1.12.0:
+    - certificate-and-profile-installer:
         inputs:
         - certificate_url: $BLTD_APPLE_CERTIFICATE_URL_LIST
         - certificate_passphrase: $BLTD_APPLE_CERTIFICATE_PASSPHRASE_LIST
         - provisioning_profile_url: $PROFILE_URL
-        - install_defaults: "no"
         - keychain_path: $BITRISE_KEYCHAIN_PATH
         - keychain_password: $BITRISE_KEYCHAIN_PASSWORD
     - path::./:
